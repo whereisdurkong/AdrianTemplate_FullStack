@@ -1,0 +1,75 @@
+.root {
+  min-height: 100vh;
+  background: var(--sidebar-bg); /* the dark frame */
+}
+
+/* Leaves the dark gap on top, right, and bottom */
+.shell {
+  margin-left: var(--sidebar-width);
+  height: 100vh;
+  padding: 10px 10px 10px 0;
+}
+
+/* The rounded light panel */
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border-radius: 32px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.main {
+  flex: 1 0 auto;
+  padding: 24px 32px 32px;
+}
+
+.content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 90;
+}
+
+.footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 32px 20px;
+}
+
+.footerText {
+  padding: 4px 8px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  opacity: 0.12;
+  cursor: default;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.footerText:hover {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    margin-left: 0;
+    padding: 8px;
+  }
+
+  .panel {
+    border-radius: 24px;
+  }
+
+  .main {
+    padding: 16px 16px 24px;
+  }
+}

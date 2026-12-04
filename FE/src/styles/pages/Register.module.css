@@ -1,0 +1,530 @@
+.page {
+  position: relative;
+  min-height: calc(100vh - var(--navbar-height) - 52px);
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 16px 16px;
+  background: var(--panel-bg);
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+/* ── Left identity panel (the one bold move) ── */
+.sidePanel {
+  background: var(--accent);
+  color: #111111;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidePanel::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -90px;
+  bottom: -90px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.08);
+}
+
+.iconBadge {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background: #111111;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.formHeading {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.formSubheading {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(17, 17, 17, 0.72);
+  max-width: 220px;
+}
+
+.progressList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.progressItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(17, 17, 17, 0.55);
+  transition: color var(--duration) var(--ease);
+}
+
+.progressItemDone {
+  color: #111111;
+}
+
+.progressDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.3);
+  flex-shrink: 0;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.progressItemDone .progressDot {
+  background: #111111;
+}
+
+/* ── Form panel ── */
+.formPanel {
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sectionLabel:not(:first-child) {
+  margin-top: 4px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.inputWrap:focus-within {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.inputWrapError {
+  border-color: var(--red);
+}
+
+.inputWrapError:focus-within {
+  box-shadow: 0 0 0 4px var(--red-soft);
+}
+
+.fieldIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.input,
+.select {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  padding: 12px 0;
+}
+
+.select {
+  cursor: pointer;
+  font-weight: 500;
+  color-scheme: light dark;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  padding-right: 22px;
+}
+
+.select:invalid,
+.select[value=""] {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Dropdown (styled list, replaces native <select> open popup) ── */
+.dropdownRoot {
+  position: relative;
+}
+
+.dropdownTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  height: 46px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.dropdownTrigger:hover {
+  border-color: var(--accent-dim);
+}
+
+.dropdownTrigger:focus-visible {
+  outline: none;
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.dropdownValue {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dropdownPlaceholder {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.dropdownCaret {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease);
+}
+
+.dropdownCaretOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownList {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.dropdownOption:hover,
+.dropdownOption:focus-visible {
+  background: var(--panel-bg);
+  outline: none;
+}
+
+.dropdownCheck {
+  color: var(--accent-dim);
+  flex-shrink: 0;
+}
+
+.visibilityButton {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  padding: 4px;
+  transition:
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.visibilityButton:hover {
+  color: var(--text-primary);
+  background: var(--panel-bg);
+}
+
+.visibilityButton:focus-visible,
+.submitButton:focus-visible,
+.secondaryButton:focus-visible,
+.switchInput:focus-visible + .switchTrack {
+  outline: 2px solid var(--accent-dim);
+  outline-offset: 2px;
+}
+
+.errorText {
+  font-size: 0.76rem;
+  color: var(--red);
+  font-weight: 500;
+}
+
+/* ── Toggle switch ── */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  align-self: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switchInput {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switchTrack {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.switchThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration) var(--ease);
+}
+
+.switchInput:checked + .switchTrack {
+  background: var(--accent);
+}
+
+.switchInput:checked + .switchTrack .switchThumb {
+  transform: translateX(18px);
+}
+
+/* ── Submit ── */
+.submitRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.submitButton {
+  background: var(--accent);
+  color: #111111;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 13px 28px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--accent-dim);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondaryButton {
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.secondaryButton:hover {
+  background: var(--border);
+}
+
+/* ── Success state ── */
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  padding: 40px 0;
+}
+
+.successIconWrap {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: var(--green-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.successIcon {
+  color: var(--green);
+}
+
+.successText {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.successSubtext {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 340px;
+  margin-bottom: 8px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .sidePanel {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 32px;
+  }
+  .progressList {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .formPanel {
+    padding: 32px 24px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .sidePanel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

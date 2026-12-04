@@ -1,0 +1,589 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.heading {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+.subheading {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dateLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.todayBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+.todayBtn:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.todayBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Stats row */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.statCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+.statCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.statIcon {
+  color: var(--accent-dim);
+  flex-shrink: 0;
+}
+.statIconRed {
+  color: var(--red);
+  flex-shrink: 0;
+}
+.statIconPurple {
+  color: var(--purple);
+  flex-shrink: 0;
+}
+
+.statMore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+.statMore:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+.statMore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.statValue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.statUnit {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.statMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+}
+.chipGreen {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+.chipRed {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* Middle row */
+.midRow {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Energy bubbles */
+.energyCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.energyHeadline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+
+.energyValue {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.energyCaption {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.bubbleWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 20px;
+  position: relative;
+  height: 160px;
+}
+
+.bubble {
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  box-shadow: var(--shadow-sm);
+}
+
+.bubblePurple {
+  width: 120px;
+  height: 120px;
+  background: var(--purple-soft);
+  left: 20px;
+  top: 10px;
+}
+
+.bubbleDark {
+  width: 95px;
+  height: 95px;
+  background: var(--surface-dark);
+  right: 50px;
+  top: 20px;
+}
+
+.bubbleAccent {
+  width: 80px;
+  height: 80px;
+  background: var(--accent);
+  left: 90px;
+  bottom: 0;
+}
+
+.bubbleVal {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.bubblePurple .bubbleVal {
+  color: var(--text-primary);
+}
+.bubbleDark .bubbleVal {
+  color: var(--text-on-dark);
+}
+.bubbleAccent .bubbleVal {
+  color: var(--text-on-accent);
+}
+
+.bubbleUnit {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.bubbleDark .bubbleUnit {
+  color: var(--text-on-dark-secondary);
+}
+.bubbleAccent .bubbleUnit {
+  color: var(--text-on-accent);
+  opacity: 0.75;
+}
+
+/* Activity bars */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.barRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.barPct {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.barName {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.barTrack {
+  height: 8px;
+  background: var(--bg);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  transition: width 0.6s var(--ease);
+}
+
+/* Right mini cards */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.miniCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+.miniCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.miniHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.miniLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.miniValue {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+.miniUnit {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.miniSub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Dot grid (Wellness) */
+.dotGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  transition: background var(--duration) var(--ease);
+}
+
+.dot.filled {
+  background: var(--purple);
+}
+.dot.dimmed {
+  background: var(--border);
+}
+
+/* Sleep (always-dark card) */
+.sleepCard {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sleepHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sleepLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-on-dark);
+}
+
+.sleepPill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-dark-2);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-on-dark);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+.sleepPill:hover {
+  background: var(--surface-dark);
+}
+.sleepPill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sleepStats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sleepStat {
+}
+.sleepStatVal {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.sleepStatValSmall {
+  font-size: 14px;
+}
+
+.sleepStatVal.accent {
+  color: var(--accent);
+}
+.sleepStatVal.purple {
+  color: var(--purple);
+}
+.sleepStatDesc {
+  font-size: 11px;
+  color: var(--text-on-dark-secondary);
+  margin-top: 2px;
+}
+
+/* Bar chart */
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 80px;
+}
+
+.barChartItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.barChartBar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  min-height: 10px;
+  transition: height 0.5s var(--ease);
+}
+
+.barChartBar.accent {
+  background: var(--accent);
+}
+.barChartBar.purple {
+  background: var(--purple);
+}
+.barChartBar.dimBg {
+  background: var(--surface-dark-2);
+}
+
+.barChartLabel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--text-on-dark-secondary);
+  text-align: center;
+}
+
+.barChartLabel.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .midRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .statsRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    font-size: 24px;
+  }
+  .bubbleWrap {
+    height: 140px;
+  }
+  .bubblePurple {
+    width: 100px;
+    height: 100px;
+    left: 10px;
+  }
+  .bubbleDark {
+    width: 80px;
+    height: 80px;
+    right: 30px;
+  }
+  .bubbleAccent {
+    width: 68px;
+    height: 68px;
+    left: 70px;
+  }
+}
+
+@media (max-width: 360px) {
+  .statValue {
+    font-size: 30px;
+  }
+}
